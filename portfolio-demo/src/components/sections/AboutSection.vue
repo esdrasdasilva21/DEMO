@@ -18,74 +18,53 @@ const { target, isVisible } = useReveal()
   <section
     id="about"
     ref="target"
-    class="border-t border-border bg-surface/40 px-6 py-28 lg:px-10"
+    class="reveal border-t border-border bg-surface/40 px-6 py-28 lg:px-10"
+    :class="{ 'is-visible': isVisible }"
   >
     <div class="mx-auto max-w-7xl">
 
-      <!-- Debug indicator -->
-      <div
-        class="mb-8 inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-bold"
-        :class="isVisible
-          ? 'border-green-500 bg-green-500/10 text-green-600'
-          : 'border-orange-500 bg-orange-500/10 text-orange-600'"
-      >
-        <span class="h-2 w-2 rounded-full bg-current"></span>
-        {{ isVisible ? 'OBSERVADOR ACTIVADO' : 'À ESPERA DA SECÇÃO' }}
-      </div>
-
-      <!-- Heading -->
-      <div
-        class="reveal-test"
-        :class="{ 'reveal-active': isVisible }"
-      >
-        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-accent">
-          Conhece-me melhor
+      <!-- Section heading -->
+      <div class="mb-16">
+        <p class="text-sm font-bold uppercase tracking-widest text-accent">
+          Sobre mim
         </p>
 
-        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
-          Sobre mim<span class="text-accent">.</span>
+        <h2 class="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
+          Tecnologia, negócios e
+          <span class="text-accent">estratégia.</span>
         </h2>
       </div>
 
-      <div class="mt-16 grid gap-16 lg:grid-cols-2 lg:gap-24">
+      <div class="grid gap-16 lg:grid-cols-2">
 
-        <!-- Presentation -->
-        <div
-          class="reveal-test"
-          :class="{ 'reveal-active': isVisible }"
-          style="--reveal-delay: 300ms"
-        >
-          <h3 class="mb-6 text-xl font-semibold leading-relaxed sm:text-2xl">
-            Interessado na intersecção entre tecnologia, negócios e análise de dados.
-          </h3>
+        <!-- Description -->
+        <div class="space-y-6">
+          <p class="text-xl leading-relaxed text-foreground">
+            Sou interessado na intersecção entre tecnologia,
+            negócios e análise de dados.
+          </p>
 
-          <div class="space-y-5 text-base leading-8 text-muted">
-            <p>
-              Acredito que a tecnologia e a análise de informação desempenham
-              um papel fundamental na resolução de problemas e na criação
-              de oportunidades.
-            </p>
+          <p class="leading-8 text-muted">
+            Procuro compreender como a tecnologia pode contribuir
+            para melhorar processos, apoiar decisões e desenvolver
+            soluções relevantes para organizações e pessoas.
+          </p>
 
-            <p>
-              Tenho particular interesse em compreender como as organizações
-              funcionam, interpretar dados e utilizar ferramentas tecnológicas
-              para apoiar decisões e desenvolver soluções.
-            </p>
+          <p class="leading-8 text-muted">
+            Tenho particular interesse em análise de informação,
+            estratégia empresarial, desenvolvimento tecnológico
+            e inovação.
+          </p>
 
-            <p>
-              Procuro continuamente adquirir conhecimentos, desenvolver
-              competências e transformar ideias em projectos com utilidade
-              prática.
-            </p>
-          </div>
+          <p class="leading-8 text-muted">
+            O meu objectivo é combinar pensamento analítico,
+            conhecimentos tecnológicos e visão de negócio
+            para resolver problemas e criar valor.
+          </p>
         </div>
 
         <!-- Interests -->
-        <div
-          class="reveal-test"
-          :class="{ 'reveal-active': isVisible }"
-          style="--reveal-delay: 600ms"
-        >
+        <div>
           <h3 class="mb-6 text-xl font-semibold">
             Áreas de interesse
           </h3>
@@ -94,23 +73,14 @@ const { target, isVisible } = useReveal()
             <span
               v-for="(interest, index) in interests"
               :key="interest"
-              class="interest-test rounded-full border border-border bg-background px-5 py-3 text-sm font-medium"
-              :style="{ '--tag-delay': `${900 + index * 180}ms` }"
+              class="reveal rounded-full border border-border bg-background px-5 py-3 text-sm font-medium"
+              :class="[
+                isVisible ? 'is-visible' : '',
+                `reveal-delay-${Math.min(index + 1, 4)}`,
+              ]"
             >
               {{ interest }}
             </span>
-          </div>
-
-          <div class="mt-12 border-t border-border pt-8">
-            <p class="mb-2 text-sm font-semibold text-foreground">
-              Objectivo
-            </p>
-
-            <p class="text-sm leading-7 text-muted">
-              Desenvolver uma carreira que combine tecnologia, pensamento
-              analítico e estratégia empresarial, contribuindo para
-              decisões mais informadas e melhores resultados.
-            </p>
           </div>
         </div>
 
@@ -118,61 +88,3 @@ const { target, isVisible } = useReveal()
     </div>
   </section>
 </template>
-
-<style scoped>
-.reveal-test {
-  opacity: 0;
-  transform: translateY(100px) scale(0.85) rotate(-3deg);
-  filter: blur(10px);
-
-  transition:
-    opacity 1200ms ease,
-    transform 1200ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 1200ms ease;
-
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal-test.reveal-active {
-  opacity: 1;
-  transform: translateY(0) scale(1) rotate(0);
-  filter: blur(0);
-}
-
-.interest-test {
-  opacity: 0;
-  transform: translateY(45px) scale(0.7) rotate(-8deg);
-  filter: blur(5px);
-
-  transition:
-    opacity 700ms ease,
-    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 700ms ease,
-    border-color 200ms ease,
-    color 200ms ease;
-
-  transition-delay: var(--tag-delay, 0ms);
-}
-
-.reveal-active .interest-test {
-  opacity: 1;
-  transform: translateY(0) scale(1) rotate(0);
-  filter: blur(0);
-}
-
-.interest-test:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-5px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal-test,
-  .interest-test {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    transition: none;
-  }
-}
-</style>

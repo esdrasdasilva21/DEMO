@@ -12,17 +12,14 @@ const categories: SkillCategory[] = [
   {
     title: 'Tecnologia e Desenvolvimento',
     description:
-      'Tecnologias e conhecimentos ligados ao desenvolvimento de soluções digitais.',
+      'Tecnologias e conhecmentos tecn.',
     skills: [
-      'HTML',
-      'CSS',
-      'JavaScript',
-      'TypeScript',
-      'Vue.js',
-      'React',
-      'Node.js',
-      'Git',
-      'GitHub',
+      'Microsoft 365',
+      'Trello',
+      'SQL',
+      'Python',
+      'ERP',
+      'Microsoft Project'
     ],
   },
   {
@@ -35,7 +32,7 @@ const categories: SkillCategory[] = [
       'Business Strategy',
       'Process Analysis',
       'Marketing',
-      'Economics',
+      'Product Owner',
     ],
   },
   {

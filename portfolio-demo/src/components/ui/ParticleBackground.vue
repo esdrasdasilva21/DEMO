@@ -58,17 +58,22 @@ function handlePointerMove(event: PointerEvent) {
   pointer.set(x * aspect * 5, y * 5)
 }
 
+
 function animate() {
   animationFrame = requestAnimationFrame(animate)
 
   if (!renderer || !scene || !camera || !geometry) return
 
-  const positions = geometry.attributes.position.array as Float32Array
+  const positionAttribute = geometry.getAttribute(
+    'position',
+  ) as THREE.BufferAttribute
+
+  const positions = positionAttribute.array as Float32Array
 
   for (let i = 0; i < positions.length; i += 3) {
-    const baseX = basePositions[i]
-    const baseY = basePositions[i + 1]
-    const baseZ = basePositions[i + 2]
+    const baseX = basePositions[i] ?? 0
+    const baseY = basePositions[i + 1] ?? 0
+    const baseZ = basePositions[i + 2] ?? 0
 
     let offsetX = 0
     let offsetY = 0
@@ -76,6 +81,7 @@ function animate() {
     if (pointerActive) {
       const dx = baseX - pointer.x
       const dy = baseY - pointer.y
+
       const distance = Math.sqrt(dx * dx + dy * dy)
       const radius = 1.4
 
@@ -92,10 +98,11 @@ function animate() {
     positions[i + 2] = baseZ
   }
 
-  geometry.attributes.position.needsUpdate = true
+  positionAttribute.needsUpdate = true
 
   renderer.render(scene, camera)
 }
+
 
 onMounted(() => {
   if (!canvas.value) return

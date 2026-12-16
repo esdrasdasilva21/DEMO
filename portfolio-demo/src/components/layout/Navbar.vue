@@ -9,6 +9,7 @@ const navigation = [
   { label: 'Sobre', href: '#about' },
   { label: 'Experiência', href: '#experience' },
   { label: 'Formação', href: '#education' },
+  { label: 'Competências', href: '#skills' },
   { label: 'Projectos', href: '#projects' },
   { label: 'Contacto', href: '#contact' },
 ]

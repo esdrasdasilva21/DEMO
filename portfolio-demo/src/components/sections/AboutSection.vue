@@ -24,7 +24,7 @@ const { target, isVisible } = useReveal()
     <div class="mx-auto max-w-7xl">
 
       <!-- Section heading -->
-      <div class="mb-16">
+      <div class="mb-14">
         <p class="text-sm font-bold uppercase tracking-widest text-accent">
           Sobre mim
         </p>
@@ -35,37 +35,29 @@ const { target, isVisible } = useReveal()
         </h2>
       </div>
 
-      <div class="grid gap-16 lg:grid-cols-2">
+      <div class="grid gap-14 lg:grid-cols-2 lg:gap-20">
 
         <!-- Description -->
-        <div class="space-y-6">
-          <p class="text-xl leading-relaxed text-foreground">
-            Sou interessado na intersecção entre tecnologia,
-            negócios e análise de dados.
+        <div class="max-w-xl">
+          <p class="text-lg leading-8 text-foreground sm:text-xl">
+            Sou interessado na intersecção entre tecnologia, negócios
+            e análise de dados.
           </p>
 
-          <p class="leading-8 text-muted">
-            Procuro compreender como a tecnologia pode contribuir
-            para melhorar processos, apoiar decisões e desenvolver
-            soluções relevantes para organizações e pessoas.
+          <p class="mt-6 leading-8 text-muted">
+            Procuro compreender desafios, identificar oportunidades
+            e desenvolver soluções que criem valor.
           </p>
 
-          <p class="leading-8 text-muted">
-            Tenho particular interesse em análise de informação,
-            estratégia empresarial, desenvolvimento tecnológico
-            e inovação.
-          </p>
-
-          <p class="leading-8 text-muted">
-            O meu objectivo é combinar pensamento analítico,
-            conhecimentos tecnológicos e visão de negócio
-            para resolver problemas e criar valor.
+          <p class="mt-5 leading-8 text-muted">
+            Tenho particular interesse em estratégia empresarial,
+            inovação e melhoria de processos.
           </p>
         </div>
 
         <!-- Interests -->
         <div>
-          <h3 class="mb-6 text-xl font-semibold">
+          <h3 class="mb-7 text-lg font-semibold tracking-tight">
             Áreas de interesse
           </h3>
 
@@ -73,7 +65,7 @@ const { target, isVisible } = useReveal()
             <span
               v-for="(interest, index) in interests"
               :key="interest"
-              class="reveal rounded-full border border-border bg-background px-5 py-3 text-sm font-medium"
+              class="reveal rounded-full border border-border bg-background px-5 py-3 text-sm font-medium transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:text-accent"
               :class="[
                 isVisible ? 'is-visible' : '',
                 `reveal-delay-${Math.min(index + 1, 4)}`,

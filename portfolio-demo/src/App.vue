@@ -8,7 +8,7 @@ import Footer from './components/layout/Footer.vue'
 import HeroSection from './components/sections/HeroSection.vue'
 import AboutSection from './components/sections/AboutSection.vue'
 import ExperienceSection from './components/sections/ExperienceSection.vue'
-
+import EducationSection from './components/sections/EducationSection.vue'
 import { useTheme } from './composables/useTheme'
 
 const { initializeTheme } = useTheme()
@@ -30,6 +30,8 @@ onMounted(() => {
       <AboutSection />
 
        <ExperienceSection/>
+
+        <EducationSection />
       
     </main>
 

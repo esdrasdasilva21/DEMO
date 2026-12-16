@@ -12,7 +12,7 @@ const categories: SkillCategory[] = [
   {
     title: 'Tecnologia e Desenvolvimento',
     description:
-      'Tecnologias e conhecmentos tecn.',
+      'Tecnologias e Softwares Tecnológicos.',
     skills: [
       'Microsoft 365',
       'Trello',

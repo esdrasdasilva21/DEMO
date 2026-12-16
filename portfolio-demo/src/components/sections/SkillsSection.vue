@@ -143,10 +143,10 @@ const { target, isVisible } = useReveal()
                 class="software-item flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface p-3 text-center"
                 :title="skill"
               >
-                <Icon
-                  :icon="softwareIcons[skill]"
-                  class="software-icon text-3xl"
-                />
+               <Icon
+  :icon="softwareIcons[skill] ?? 'lucide:code'"
+  class="software-icon text-3xl"
+/>
 
                 <span class="text-[11px] font-medium leading-tight text-muted">
                   {{ skill }}

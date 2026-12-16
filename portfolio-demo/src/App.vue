@@ -3,6 +3,7 @@
 import { onMounted } from 'vue'
 import Navbar from './components/layout/Navbar.vue'
 import Footer from './components/layout/Footer.vue'
+import AboutSection from './components/sections/AboutSection.vue'
 import { useTheme } from './composables/useTheme'
 
 const { initializeTheme } = useTheme()

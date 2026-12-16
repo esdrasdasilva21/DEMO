@@ -8,6 +8,9 @@ const interests = [
   'Consultoria',
   'Inovação',
 ]
+import { useReveal } from '../../composables/useReveal'
+
+const { target, isVisible } = useReveal()
 </script>
 
 <template>
@@ -15,16 +18,11 @@ const interests = [
     id="about"
     class="border-t border-border bg-surface/40 px-6 py-28 lg:px-10"
   >
-    <div class="mx-auto max-w-7xl">
-      <div class="mb-16">
-        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-accent">
-          Conhece-me melhor
-        </p>
-
-        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
-          Sobre mim<span class="text-accent">.</span>
-        </h2>
-      </div>
+        <div
+      ref="target"
+      class="mx-auto max-w-7xl reveal"
+      :class="{ 'is-visible': isVisible }"
+       >
 
       <div class="grid gap-16 lg:grid-cols-2 lg:gap-24">
         <!-- Apresentação -->

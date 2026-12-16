@@ -253,6 +253,12 @@ const socialLinks = [
             {{ social.label }}
             <span aria-hidden="true">↗</span>
           </a>
+            <a
+        href="#home"
+        class="text-sm font-medium text-muted transition-colors hover:text-accent"
+      >
+        Voltar ao início ↑
+      </a>
         </div>
       </div>
     </div>

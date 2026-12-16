@@ -1,28 +1,15 @@
 
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-interface RevealOptions {
-  threshold?: number
-  rootMargin?: string
-  once?: boolean
-}
-
-export function useReveal(options: RevealOptions = {}) {
+export function useReveal() {
   const target = ref<HTMLElement | null>(null)
   const isVisible = ref(false)
 
   let observer: IntersectionObserver | null = null
 
   onMounted(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-
-    if (
-      prefersReducedMotion ||
-      !('IntersectionObserver' in window)
-    ) {
-      isVisible.value = true
+    if (!target.value) {
+      console.warn('[Reveal] Elemento não encontrado.')
       return
     }
 
@@ -30,23 +17,21 @@ export function useReveal(options: RevealOptions = {}) {
       (entries) => {
         const entry = entries[0]
 
-        if (!entry?.isIntersecting) return
+        if (entry?.isIntersecting) {
+          isVisible.value = true
 
-        isVisible.value = true
+          console.log('[Reveal] Animação activada!')
 
-        if (options.once ?? true) {
-          observer?.unobserve(entry.target)
+          observer?.disconnect()
         }
       },
       {
-        threshold: options.threshold ?? 0.15,
-        rootMargin: options.rootMargin ?? '0px 0px -50px 0px',
+        threshold: 0.01,
+        rootMargin: '0px',
       },
     )
 
-    if (target.value) {
-      observer.observe(target.value)
-    }
+    observer.observe(target.value)
   })
 
   onBeforeUnmount(() => {

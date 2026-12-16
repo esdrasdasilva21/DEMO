@@ -12,6 +12,7 @@ import EducationSection from './components/sections/EducationSection.vue'
 import SkillsSection from './components/sections/SkillsSection.vue'
 import ProjectsSection from './components/sections/ProjectsSection.vue'
 import { useTheme } from './composables/useTheme'
+import ContactSection from './components/sections/ContactSection.vue'
 
 const { initializeTheme } = useTheme()
 
@@ -38,6 +39,8 @@ onMounted(() => {
         <SkillsSection />
 
          <ProjectsSection />
+
+          <ContactSection/>
     </main>
 
     <Footer />

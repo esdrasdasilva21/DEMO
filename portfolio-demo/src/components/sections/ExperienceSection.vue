@@ -8,68 +8,46 @@ import {
 
 import { useReveal } from '../../composables/useReveal'
 
-interface Experience {
-  company: string
-  role: string
+interface Education {
+  institution: string
+  qualification: string
   period: string
   description: string
-  responsibilities: string[]
+  competencies: string[]
   type: string
+  status: 'Concluído' | 'Em curso'
 }
 
-const experiences: Experience[] = [
+const education: Education[] = [
   {
-    company: 'INFOSI',
-    role: 'Estagiário de Análise de Projectos',
-    period: 'Abril de 2026 – Actual',
-    type: 'Sociedade da Informação e gestão de projectos',
+    institution: 'Universidade Gregório Semedo',
+    qualification: 'Informática de Gestão',
+    period: 'Outubro de 2026 - Actual',
+    type: 'Ensino Superior',
+    status: 'Em curso',
     description:
-      'Apoio ao acompanhamento e análise de projectos relacionados com o desenvolvimento da Sociedade da Informação, contribuindo para a organização de actividades, monitorização de resultados e acompanhamento dos objectivos estabelecidos.',
-    responsibilities: [
-      'Apoio ao planeamento e acompanhamento de projectos.',
-      'Organização, análise e sistematização de informações.',
-      'Monitorização do progresso das actividades e dos resultados.',
-      'Apoio na elaboração de relatórios e documentação de projectos.',
-      'Identificação de oportunidades de melhoria nos processos de gestão.',
+      'Formação orientada para a integração entre tecnologia e gestão empresarial, com foco na utilização de sistemas de informação e ferramentas tecnológicas para apoiar processos e decisões nas organizações.',
+    competencies: [
+      'Sistemas de Informação',
+      'Análise de Sistemas',
+      'Gestão de Bases de Dados',
+      'Análise de Processos de Negócio',
+      'Tecnologias de Apoio à Gestão',
     ],
   },
   {
-    company: 'Do Lado B',
-    role: 'Analista de Projectos',
-    period: 'Outubro de 2025 – Março de 2026',
-    type: 'Arquitectura, urbanismo e gestão de projectos',
+    institution: 'Instituto de Telecomunicações (ITEL)',
+    qualification: 'Informática e Sistemas de Multimédia',
+    period: 'Setembro de 2022 – Junho de 2026',
+    type: 'Formação Técnica',
+    status: 'Concluído',
     description:
-      'Acompanhamento e análise de actividades relacionadas com projectos, considerando os seus objectivos, processos e necessidades de gestão.',
-    responsibilities: [
-      'Apoio à análise e acompanhamento de projectos.',
-      'Organização e interpretação de informação.',
-      'Acompanhamento de processos e actividades de gestão.',
-    ],
-  },
-  {
-    company: 'SEASIDE ANGOLA',
-    role: 'Analista de Negócios em TI',
-    period: 'Maio de 2025 – Outubro de 2025',
-    type: 'Análise de negócios e tecnologia',
-    description:
-      'Análise de processos e necessidades empresariais, com foco na identificação de oportunidades de melhoria através da tecnologia.',
-    responsibilities: [
-      'Análise de requisitos e processos de negócio.',
-      'Identificação de oportunidades de optimização.',
-      'Articulação entre necessidades empresariais e soluções tecnológicas.',
-    ],
-  },
-  {
-    company: 'CFP Mundo da Tecnologia',
-    role: 'Estagiário de Análise de Negócios',
-    period: 'Junho de 2023 – Agosto de 2023',
-    type: 'Análise de negócios',
-    description:
-      'Durante o estágio, tive contacto com práticas de análise de negócios, procurando compreender necessidades organizacionais e identificar oportunidades de melhoria. A experiência permitiu desenvolver uma visão inicial sobre a relação entre processos, requisitos e soluções de negócio.',
-    responsibilities: [
-      'Contacto com conceitos e práticas de análise de negócios.',
-      'Observação e compreensão de processos organizacionais.',
-      'Desenvolvimento de uma perspectiva inicial sobre a identificação de necessidades e oportunidades de melhoria.',
+      'Formação técnica nas áreas de informática, desenvolvimento de software e sistemas de multimédia, proporcionando bases em programação, análise de informação e criação de soluções digitais.',
+    competencies: [
+      'Desenvolvimento de Software',
+      'Habilidades Analíticas',
+      'Modelagem de Dados',
+      'Multimédia',
     ],
   },
 ]
@@ -120,7 +98,6 @@ function handleCardPointerMove(event: PointerEvent) {
 
   card.style.setProperty('--pointer-x', `${x * 100}%`)
   card.style.setProperty('--pointer-y', `${y * 100}%`)
-
   card.style.setProperty('--tilt-x', `${tiltX}deg`)
   card.style.setProperty('--tilt-y', `${tiltY}deg`)
 }
@@ -154,11 +131,19 @@ onBeforeUnmount(() => {
 
 <template>
   <section
-    id="experience"
+    id="education"
     ref="target"
-    class="border-t border-border px-6 py-28 lg:px-10"
+    class="relative overflow-hidden border-t border-border px-6 py-28 lg:px-10"
   >
-    <div class="mx-auto max-w-7xl">
+    <!-- Cinematic ambient background -->
+    <div class="education-ambient" aria-hidden="true">
+      <div class="ambient-orbit orbit-one" />
+      <div class="ambient-orbit orbit-two" />
+      <div class="ambient-glow" />
+      <div class="ambient-grid" />
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl">
 
       <!-- Section heading -->
       <div
@@ -166,21 +151,21 @@ onBeforeUnmount(() => {
         :class="{ 'is-visible': isVisible }"
       >
         <p class="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-accent">
-          Percurso profissional
+          Percurso académico
         </p>
 
-        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
-          Experiência profissional<span class="text-accent">.</span>
+        <h2 class="education-title text-3xl font-bold tracking-tight sm:text-4xl">
+          Formação académica<span class="text-accent">.</span>
         </h2>
 
         <p class="mt-5 max-w-2xl text-base leading-8 text-muted">
-          Experiências, funções e actividades que contribuem para o meu
-          desenvolvimento profissional.
+          Formação técnica e académica que sustenta a minha ligação entre
+          tecnologia, gestão e análise de informação.
         </p>
       </div>
 
-      <!-- Timeline -->
-      <div class="relative space-y-6 pl-5 md:pl-8">
+      <!-- Academic timeline -->
+      <div class="relative space-y-8 pl-5 md:pl-8">
 
         <!-- Timeline background -->
         <div
@@ -195,10 +180,10 @@ onBeforeUnmount(() => {
           aria-hidden="true"
         />
 
-        <!-- Experience cards -->
+        <!-- Education cards -->
         <article
-          v-for="(experience, index) in experiences"
-          :key="experience.company"
+          v-for="(item, index) in education"
+          :key="item.institution"
           class="reveal"
           :class="[
             isVisible ? 'is-visible' : '',
@@ -206,7 +191,7 @@ onBeforeUnmount(() => {
           ]"
         >
           <div
-            class="experience-card group relative grid gap-8 rounded-2xl border border-border bg-background p-7 md:grid-cols-[180px_1fr] md:p-9"
+            class="education-card group relative grid gap-8 rounded-2xl border border-border bg-background/90 p-7 backdrop-blur-xl md:grid-cols-[190px_1fr] md:p-9"
             @pointermove="handleCardPointerMove"
             @pointerleave="resetCardPointer"
           >
@@ -217,52 +202,66 @@ onBeforeUnmount(() => {
               aria-hidden="true"
             />
 
-            <!-- Period -->
-            <div>
+            <!-- Period and status -->
+            <div class="relative z-10">
               <span class="text-sm font-semibold text-muted">
                 {{ String(index + 1).padStart(2, '0') }}
               </span>
 
-              <p class="mt-3 text-sm text-muted">
-                {{ experience.period }}
+              <p class="mt-3 text-sm leading-6 text-muted">
+                {{ item.period }}
               </p>
+
+              <span
+                class="mt-5 inline-flex rounded-full px-3 py-1.5 text-xs font-semibold"
+                :class="
+                  item.status === 'Em curso'
+                    ? 'bg-accent/10 text-accent'
+                    : 'bg-surface text-muted'
+                "
+              >
+                {{ item.status }}
+              </span>
             </div>
 
-            <!-- Details -->
+            <!-- Academic details -->
             <div class="relative z-10">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 class="text-xl font-bold">
-                    {{ experience.role }}
+                  <p class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+                    {{ item.type }}
+                  </p>
+
+                  <h3 class="mt-3 text-xl font-bold">
+                    {{ item.qualification }}
                   </h3>
 
                   <p class="mt-2 text-base font-semibold text-accent">
-                    {{ experience.company }}
+                    {{ item.institution }}
                   </p>
                 </div>
-
-                <span class="rounded-full bg-surface px-4 py-2 text-xs font-medium text-muted">
-                  {{ experience.type }}
-                </span>
               </div>
 
               <p class="mt-6 max-w-3xl text-sm leading-7 text-muted">
-                {{ experience.description }}
+                {{ item.description }}
               </p>
 
-              <ul class="mt-6 space-y-3">
-                <li
-                  v-for="responsibility in experience.responsibilities"
-                  :key="responsibility"
-                  class="flex items-start gap-3 text-sm leading-6 text-muted"
-                >
-                  <span
-                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                  />
+              <!-- Competencies -->
+              <div class="mt-7">
+                <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+                  Competências desenvolvidas
+                </p>
 
-                  {{ responsibility }}
-                </li>
-              </ul>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    v-for="competency in item.competencies"
+                    :key="competency"
+                    class="competency-tag rounded-full border border-border bg-surface px-3 py-2 text-xs font-medium text-muted"
+                  >
+                    {{ competency }}
+                  </span>
+                </div>
+              </div>
             </div>
 
           </div>
@@ -273,7 +272,96 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.experience-card {
+.education-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+
+  background-size: 80px 80px;
+  opacity: 0.12;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+}
+
+.ambient-glow {
+  position: absolute;
+  top: 10%;
+  right: -10%;
+
+  width: 500px;
+  height: 500px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgb(37 99 235 / 10%),
+    transparent 70%
+  );
+
+  filter: blur(30px);
+  animation: ambient-float 12s ease-in-out infinite alternate;
+}
+
+.ambient-orbit {
+  position: absolute;
+
+  width: 520px;
+  height: 520px;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  opacity: 0.2;
+}
+
+.orbit-one {
+  top: -280px;
+  left: -180px;
+  animation: orbit-rotate 35s linear infinite;
+}
+
+.orbit-two {
+  right: -300px;
+  bottom: -300px;
+  width: 650px;
+  height: 650px;
+  animation: orbit-rotate 45s linear infinite reverse;
+}
+
+.education-title {
+  background: linear-gradient(
+    110deg,
+    var(--foreground) 20%,
+    var(--accent) 50%,
+    var(--foreground) 80%
+  );
+
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: title-shimmer 8s ease-in-out infinite;
+}
+
+.education-card {
   --pointer-x: 50%;
   --pointer-y: 50%;
   --tilt-x: 0deg;
@@ -293,7 +381,7 @@ onBeforeUnmount(() => {
     box-shadow 300ms ease;
 }
 
-.experience-card::before {
+.education-card::before {
   content: '';
 
   position: absolute;
@@ -309,29 +397,80 @@ onBeforeUnmount(() => {
   );
 
   opacity: 0;
-
   transition: opacity 300ms ease;
 }
 
-.experience-card:hover {
+.education-card:hover {
   border-color: var(--accent);
 
   box-shadow:
-    0 15px 35px -20px rgb(37 99 235 / 25%);
+    0 20px 45px -25px rgb(37 99 235 / 30%);
 }
 
-.experience-card:hover::before {
+.education-card:hover::before {
   opacity: 1;
 }
 
+.competency-tag {
+  transition:
+    color 250ms ease,
+    border-color 250ms ease,
+    background-color 250ms ease,
+    transform 250ms ease;
+}
+
+.competency-tag:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: rgb(37 99 235 / 6%);
+  transform: translateY(-2px);
+}
+
+@keyframes ambient-float {
+  from {
+    transform: translate3d(0, -20px, 0);
+  }
+
+  to {
+    transform: translate3d(-30px, 30px, 0);
+  }
+}
+
+@keyframes orbit-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes title-shimmer {
+  0%, 100% {
+    background-position: 0% center;
+  }
+
+  50% {
+    background-position: 100% center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .experience-card {
+  .education-card,
+  .competency-tag {
     transform: none !important;
     transition: none !important;
   }
 
-  .experience-card::before {
+  .education-card::before {
     display: none;
+  }
+
+  .ambient-glow,
+  .ambient-orbit,
+  .education-title {
+    animation: none !important;
   }
 }
 </style>

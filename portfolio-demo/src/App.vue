@@ -4,7 +4,6 @@ import { onMounted } from 'vue'
 
 import Navbar from './components/layout/Navbar.vue'
 
-
 import HeroSection from './components/sections/HeroSection.vue'
 import AboutSection from './components/sections/AboutSection.vue'
 import ExperienceSection from './components/sections/ExperienceSection.vue'
@@ -22,9 +21,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div
-    class="min-h-screen bg-background text-foreground transition-colors duration-300"
-  >
+  <div class="min-h-screen bg-background text-foreground transition-colors duration-300">
     <Navbar />
 
     <main class="pt-20">

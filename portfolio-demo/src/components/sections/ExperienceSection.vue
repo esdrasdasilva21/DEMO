@@ -1,5 +1,11 @@
 
 <script setup lang="ts">
+import {
+  onBeforeUnmount,
+  onMounted,
+  ref,
+} from 'vue'
+
 import { useReveal } from '../../composables/useReveal'
 
 interface Experience {
@@ -41,6 +47,81 @@ const experiences: Experience[] = [
 ]
 
 const { target, isVisible } = useReveal()
+
+const scrollProgress = ref(0)
+
+let animationFrame = 0
+
+function updateScrollProgress() {
+  cancelAnimationFrame(animationFrame)
+
+  animationFrame = requestAnimationFrame(() => {
+    const section = target.value
+
+    if (!section) return
+
+    const rect = section.getBoundingClientRect()
+
+    const totalDistance = rect.height + window.innerHeight
+    const travelledDistance = window.innerHeight - rect.top
+
+    scrollProgress.value = Math.min(
+      100,
+      Math.max(0, (travelledDistance / totalDistance) * 100),
+    )
+  })
+}
+
+function handleCardPointerMove(event: PointerEvent) {
+  if (event.pointerType !== 'mouse') return
+
+  const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches
+
+  if (prefersReducedMotion) return
+
+  const card = event.currentTarget as HTMLElement
+  const rect = card.getBoundingClientRect()
+
+  const x = (event.clientX - rect.left) / rect.width
+  const y = (event.clientY - rect.top) / rect.height
+
+  const tiltX = (0.5 - y) * 4
+  const tiltY = (x - 0.5) * 4
+
+  card.style.setProperty('--pointer-x', `${x * 100}%`)
+  card.style.setProperty('--pointer-y', `${y * 100}%`)
+
+  card.style.setProperty('--tilt-x', `${tiltX}deg`)
+  card.style.setProperty('--tilt-y', `${tiltY}deg`)
+}
+
+function resetCardPointer(event: PointerEvent) {
+  const card = event.currentTarget as HTMLElement
+
+  card.style.setProperty('--tilt-x', '0deg')
+  card.style.setProperty('--tilt-y', '0deg')
+  card.style.setProperty('--pointer-x', '50%')
+  card.style.setProperty('--pointer-y', '50%')
+}
+
+onMounted(() => {
+  updateScrollProgress()
+
+  window.addEventListener('scroll', updateScrollProgress, {
+    passive: true,
+  })
+
+  window.addEventListener('resize', updateScrollProgress)
+})
+
+onBeforeUnmount(() => {
+  cancelAnimationFrame(animationFrame)
+
+  window.removeEventListener('scroll', updateScrollProgress)
+  window.removeEventListener('resize', updateScrollProgress)
+})
 </script>
 
 <template>
@@ -70,18 +151,43 @@ const { target, isVisible } = useReveal()
         </p>
       </div>
 
-      <!-- Experience cards -->
-      <div class="space-y-6">
+      <!-- Timeline -->
+      <div class="relative space-y-6 pl-5 md:pl-8">
+
+        <!-- Timeline background -->
+        <div
+          class="absolute bottom-0 left-0 top-0 w-px bg-border"
+          aria-hidden="true"
+        />
+
+        <!-- Timeline progress -->
+        <div
+          class="absolute left-0 top-0 w-px bg-accent transition-[height] duration-100 ease-linear"
+          :style="{ height: `${scrollProgress}%` }"
+          aria-hidden="true"
+        />
+
+        <!-- Experience cards -->
         <article
           v-for="(experience, index) in experiences"
           :key="experience.company"
-          class="reveal rounded-2xl border border-border bg-background p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 md:grid-cols-[180px_1fr] md:p-9"
+          class="reveal"
           :class="[
             isVisible ? 'is-visible' : '',
             index === 0 ? 'reveal-delay-1' : 'reveal-delay-3',
           ]"
         >
-          <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+          <div
+            class="experience-card group relative grid gap-8 rounded-2xl border border-border bg-background p-7 md:grid-cols-[180px_1fr] md:p-9"
+            @pointermove="handleCardPointerMove"
+            @pointerleave="resetCardPointer"
+          >
+
+            <!-- Timeline marker -->
+            <span
+              class="absolute -left-[27px] top-10 h-2.5 w-2.5 rounded-full border-2 border-accent bg-background md:-left-[36px]"
+              aria-hidden="true"
+            />
 
             <!-- Period -->
             <div>
@@ -95,7 +201,7 @@ const { target, isVisible } = useReveal()
             </div>
 
             <!-- Details -->
-            <div>
+            <div class="relative z-10">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h3 class="text-xl font-bold">
@@ -134,7 +240,70 @@ const { target, isVisible } = useReveal()
           </div>
         </article>
       </div>
-
     </div>
   </section>
 </template>
+
+<style scoped>
+.experience-card {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  transform:
+    perspective(1000px)
+    rotateX(var(--tilt-x))
+    rotateY(var(--tilt-y));
+
+  transition:
+    transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.experience-card::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    350px circle at var(--pointer-x) var(--pointer-y),
+    rgb(37 99 235 / 10%),
+    transparent 75%
+  );
+
+  opacity: 0;
+
+  transition: opacity 300ms ease;
+}
+
+.experience-card:hover {
+  border-color: var(--accent);
+
+  box-shadow:
+    0 15px 35px -20px rgb(37 99 235 / 25%);
+}
+
+.experience-card:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-card {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .experience-card::before {
+    display: none;
+  }
+}
+</style>

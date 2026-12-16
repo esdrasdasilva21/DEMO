@@ -1,6 +1,7 @@
 
 <script setup lang="ts">
 import { useReveal } from '../../composables/useReveal'
+import { Icon } from '@iconify/vue'
 
 interface SkillCategory {
   title: string
@@ -11,15 +12,19 @@ interface SkillCategory {
 const categories: SkillCategory[] = [
   {
     title: 'Tecnologia e Desenvolvimento',
-    description:
-      'Tecnologias e Softwares Tecnológicos.',
+    description: 'Tecnologias e softwares utilizados em produtividade, gestão, análise e desenvolvimento.',
     skills: [
       'Microsoft 365',
-      'Trello',
+      'Microsoft Project',
+      'Power BI',
       'SQL',
       'Python',
+      'Trello',
       'ERP',
-      'Microsoft Project'
+      'Notion',
+      'Jira',
+      'Tableau',
+      'SAP',
     ],
   },
   {
@@ -50,6 +55,20 @@ const categories: SkillCategory[] = [
   },
 ]
 
+const softwareIcons: Record<string, string> = {
+  'Microsoft 365': 'simple-icons:microsoftoffice',
+  'Microsoft Project': 'simple-icons:microsoftproject',
+  'Power BI': 'simple-icons:powerbi',
+  SQL: 'simple-icons:postgresql',
+  Python: 'simple-icons:python',
+  Trello: 'simple-icons:trello',
+  ERP: 'lucide:boxes',
+  Notion: 'simple-icons:notion',
+  Jira: 'simple-icons:jira',
+  Tableau: 'simple-icons:tableau',
+  SAP: 'simple-icons:sap',
+}
+
 const { target, isVisible } = useReveal()
 </script>
 
@@ -59,12 +78,9 @@ const { target, isVisible } = useReveal()
     ref="target"
     class="relative isolate overflow-hidden border-t border-border px-6 py-28 lg:px-10"
   >
-    <!-- Subtle ambient background -->
     <div class="skills-ambient" aria-hidden="true" />
 
     <div class="relative z-10 mx-auto max-w-7xl">
-
-      <!-- Section heading -->
       <div
         class="reveal mb-16"
         :class="{ 'is-visible': isVisible }"
@@ -87,9 +103,7 @@ const { target, isVisible } = useReveal()
         </p>
       </div>
 
-      <!-- Categories -->
       <div class="grid gap-6 lg:grid-cols-3">
-
         <article
           v-for="(category, index) in categories"
           :key="category.title"
@@ -99,10 +113,8 @@ const { target, isVisible } = useReveal()
             `reveal-delay-${index + 1}`,
           ]"
         >
-          <!-- Hover accent -->
           <div class="skill-card-accent" aria-hidden="true" />
 
-          <!-- Category number -->
           <div class="relative z-10 mb-8 flex items-center justify-between">
             <span class="text-sm font-bold tracking-widest text-accent/70">
               {{ String(index + 1).padStart(2, '0') }}
@@ -111,7 +123,6 @@ const { target, isVisible } = useReveal()
             <span class="h-2 w-2 rounded-full bg-accent/50 transition-all duration-300 group-hover:scale-150 group-hover:bg-accent" />
           </div>
 
-          <!-- Category content -->
           <div class="relative z-10">
             <h3 class="text-lg font-bold leading-snug">
               {{ category.title }}
@@ -121,64 +132,71 @@ const { target, isVisible } = useReveal()
               {{ category.description }}
             </p>
 
-            <!-- Skills -->
-            <div class="mt-7 flex flex-wrap gap-2">
+            <!-- Software logos -->
+            <div
+              v-if="index === 0"
+              class="mt-7 grid grid-cols-3 gap-3"
+            >
+              <div
+                v-for="skill in category.skills"
+                :key="skill"
+                class="software-item flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface p-3 text-center"
+                :title="skill"
+              >
+                <Icon
+                  :icon="softwareIcons[skill]"
+                  class="software-icon text-3xl"
+                />
+
+                <span class="text-[11px] font-medium leading-tight text-muted">
+                  {{ skill }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Other skill categories -->
+            <div v-else class="mt-7 flex flex-wrap gap-2">
               <span
-                v-for="(skill, skillIndex) in category.skills"
+                v-for="skill in category.skills"
                 :key="skill"
                 class="skill-tag rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-foreground"
-                :style="{
-                  '--tag-index': skillIndex,
-                }"
               >
                 {{ skill }}
               </span>
             </div>
           </div>
 
-          <!-- Bottom accent -->
-          <div class="relative z-10 mt-auto pt-10">
+         <div class="relative z-10 mt-8">
             <div class="h-px w-full bg-border">
               <div class="skill-progress-line h-full w-0 bg-accent transition-[width] duration-700 ease-out group-hover:w-full" />
             </div>
           </div>
         </article>
-
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-/* ========================================
-   AMBIENT BACKGROUND
-======================================== */
-
 .skills-ambient {
   position: absolute;
   z-index: -1;
   top: 5%;
   right: -180px;
-
   width: 450px;
   height: 450px;
-
   border-radius: 50%;
   background: radial-gradient(
     circle,
     rgb(37 99 235 / 7%),
     transparent 70%
   );
-
   pointer-events: none;
 }
 
-/* ========================================
-   SKILL CARDS
-======================================== */
-
 .skill-card {
-  min-height: 390px;
+  height: fit-content;
+  min-height: 0;
 
   transition:
     transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -189,31 +207,23 @@ const { target, isVisible } = useReveal()
 .skill-card:hover {
   transform: translateY(-6px);
   border-color: var(--accent);
-
-  box-shadow:
-    0 15px 35px -25px rgb(37 99 235 / 35%);
+  box-shadow: 0 15px 35px -25px rgb(37 99 235 / 35%);
 }
-
-/* Top accent */
 
 .skill-card-accent {
   position: absolute;
   top: 0;
   left: 0;
-
   width: 100%;
   height: 2px;
-
   background: linear-gradient(
     90deg,
     var(--accent),
     #38bdf8,
     transparent
   );
-
   transform: scaleX(0);
   transform-origin: left;
-
   transition: transform 500ms ease;
 }
 
@@ -221,9 +231,31 @@ const { target, isVisible } = useReveal()
   transform: scaleX(1);
 }
 
-/* ========================================
-   SKILL TAGS
-======================================== */
+.software-item {
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    background-color 250ms ease;
+}
+
+.software-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background-color: color-mix(
+    in srgb,
+    var(--accent) 5%,
+    var(--background)
+  );
+}
+
+.software-icon {
+  color: var(--foreground);
+  transition: color 250ms ease;
+}
+
+.software-item:hover .software-icon {
+  color: var(--accent);
+}
 
 .skill-tag {
   transition:
@@ -241,24 +273,21 @@ const { target, isVisible } = useReveal()
     var(--accent) 7%,
     var(--background)
   );
-
   transform: translateY(-2px);
 }
-
-/* ========================================
-   REDUCED MOTION
-======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .skill-card,
   .skill-tag,
+  .software-item,
   .skill-card-accent,
   .skill-progress-line {
     transition: none !important;
   }
 
   .skill-card:hover,
-  .skill-tag:hover {
+  .skill-tag:hover,
+  .software-item:hover {
     transform: none;
   }
 }

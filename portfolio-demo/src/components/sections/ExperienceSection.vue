@@ -19,9 +19,37 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
-    company: 'SEASIDE',
-    role: 'IT Business Analyst',
-    period: 'Período a definir',
+    company: 'INFOSI',
+    role: 'Estagiário de Análise de Projectos',
+    period: 'Abril de 2026 – Actual',
+    type: 'Sociedade da Informação e gestão de projectos',
+    description:
+      'Apoio ao acompanhamento e análise de projectos relacionados com o desenvolvimento da Sociedade da Informação, contribuindo para a organização de actividades, monitorização de resultados e acompanhamento dos objectivos estabelecidos.',
+    responsibilities: [
+      'Apoio ao planeamento e acompanhamento de projectos.',
+      'Organização, análise e sistematização de informações.',
+      'Monitorização do progresso das actividades e dos resultados.',
+      'Apoio na elaboração de relatórios e documentação de projectos.',
+      'Identificação de oportunidades de melhoria nos processos de gestão.',
+    ],
+  },
+  {
+    company: 'Do Lado B',
+    role: 'Analista de Projectos',
+    period: 'Outubro de 2025 – Março de 2026',
+    type: 'Arquitectura, urbanismo e gestão de projectos',
+    description:
+      'Acompanhamento e análise de actividades relacionadas com projectos, considerando os seus objectivos, processos e necessidades de gestão.',
+    responsibilities: [
+      'Apoio à análise e acompanhamento de projectos.',
+      'Organização e interpretação de informação.',
+      'Acompanhamento de processos e actividades de gestão.',
+    ],
+  },
+  {
+    company: 'SEASIDE ANGOLA',
+    role: 'Analista de Negócios em TI',
+    period: 'Maio de 2025 – Outubro de 2025',
     type: 'Análise de negócios e tecnologia',
     description:
       'Análise de processos e necessidades empresariais, com foco na identificação de oportunidades de melhoria através da tecnologia.',
@@ -32,16 +60,16 @@ const experiences: Experience[] = [
     ],
   },
   {
-    company: 'Do Lado B',
-    role: 'Analista de Projectos',
-    period: 'Período a definir',
-    type: 'Arquitectura, urbanismo e gestão de projectos',
+    company: 'CFP Mundo da Tecnologia',
+    role: 'Estagiário de Análise de Negócios',
+    period: 'Junho de 2023 – Agosto de 2023',
+    type: 'Análise de negócios',
     description:
-      'Acompanhamento e análise de actividades relacionadas com projectos, considerando os seus objectivos, processos e necessidades de gestão.',
+      'Durante o estágio, tive contacto com práticas de análise de negócios, procurando compreender necessidades organizacionais e identificar oportunidades de melhoria. A experiência permitiu desenvolver uma visão inicial sobre a relação entre processos, requisitos e soluções de negócio.',
     responsibilities: [
-      'Apoio à análise e acompanhamento de projectos.',
-      'Organização e interpretação de informação.',
-      'Acompanhamento de processos e actividades de gestão.',
+      'Contacto com conceitos e práticas de análise de negócios.',
+      'Observação e compreensão de processos organizacionais.',
+      'Desenvolvimento de uma perspectiva inicial sobre a identificação de necessidades e oportunidades de melhoria.',
     ],
   },
 ]

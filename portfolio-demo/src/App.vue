@@ -7,6 +7,7 @@ import Footer from './components/layout/Footer.vue'
 
 import HeroSection from './components/sections/HeroSection.vue'
 import AboutSection from './components/sections/AboutSection.vue'
+import ExperienceSection from './components/sections/ExperienceSection.vue'
 
 import { useTheme } from './composables/useTheme'
 
@@ -27,6 +28,9 @@ onMounted(() => {
 
       <!-- About Section -->
       <AboutSection />
+
+       <ExperienceSection/>
+      
     </main>
 
     <Footer />

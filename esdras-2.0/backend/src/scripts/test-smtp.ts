@@ -1,16 +1,26 @@
 
-import { verifyMailConnection } from '../services/mail.service.js'
+import { env } from '../config/env.js'
+import { sendContactEmail } from '../services/mail.service.js'
 
-async function testSMTP() {
+async function testEmailSending() {
   try {
-    console.log('A testar ligação ao Gmail SMTP...')
+    if (!env.SMTP_USER) {
+      throw new Error('SMTP_USER não está configurado.')
+    }
 
-    await verifyMailConnection()
+    console.log('A preparar envio do email de teste...')
 
-    console.log('Ligação SMTP estabelecida com sucesso!')
-    console.log('Autenticação Gmail validada.')
+    await sendContactEmail({
+      name: 'Teste do formulário de contacto',
+      email: env.SMTP_USER,
+      message:
+        'Esta é uma mensagem de teste para confirmar o funcionamento do serviço de contacto do meu portfólio.',
+    })
+
+    console.log('Email enviado com sucesso!')
+    console.log('Verifica a caixa de entrada do destinatário.')
   } catch (error) {
-    console.error('Não foi possível estabelecer a ligação SMTP.')
+    console.error('Falha no envio do email.')
 
     if (error instanceof Error) {
       console.error('Motivo:', error.message)
@@ -20,4 +30,4 @@ async function testSMTP() {
   }
 }
 
-await testSMTP()
+await testEmailSending()

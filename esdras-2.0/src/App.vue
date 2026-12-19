@@ -1,7 +1,39 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
+
+<script setup lang="ts">
+import { onMounted } from 'vue'
+
+import Navbar from './components/layout/Navbar.vue'
+
+
+import HeroSection from './components/sections/HeroSection.vue'
+import AboutSection from './components/sections/AboutSection.vue'
+import EducationSection from './components/sections/EducationSection.vue'
+import ExperienceSection from './components/sections/ExperienceSection.vue'
+import SkillsSection from './components/sections/SkillsSection.vue'
+import ContactSection from './components/sections/ContactSection.vue'
+
+import { useTheme } from './composables/useTheme'
+
+const { initializeTheme } = useTheme()
+
+onMounted(() => {
+  initializeTheme()
+})
 </script>
 
 <template>
-  <HelloWorld />
+  <div class="min-h-screen bg-background text-foreground transition-colors duration-300">
+    <Navbar />
+
+    <main class="pt-20">
+      <HeroSection />
+      <AboutSection />
+      <ExperienceSection />
+      <EducationSection />
+      <SkillsSection />
+      <ContactSection />
+    </main>
+
+    <Footer />
+  </div>
 </template>

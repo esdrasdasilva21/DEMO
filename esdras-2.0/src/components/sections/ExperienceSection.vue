@@ -40,20 +40,20 @@ const experiences: Experience[] = [
     company: 'OstraHub.Lda',
     role: 'Programador Web',
     period: 'Agosto 2023 – Janeiro 2024',
-    type: 'Redes, e soluções tecnológicasl',
+    type: 'Redes, e soluções tecnológicas',
     description:
       'Acompanhamento e análise de actividades relacionadas com projectos, considerando os seus objectivos, processos e necessidades de gestão.',
     responsibilities: [
-      'Apoio à análise e acompanhamento de projectos.',
-      'Organização e interpretação de informação.',
-      'Acompanhamento de processos e actividades de gestão.',
+      'Participei no desenvolvimento de soluções web,com foco na criação e estruturação de interfaces digitais.',
+      '• Desenvolvi páginas web interativas e responsivas,utilizando React,Tailwind Css e Javascript(Node js).',
+      'Apliquei boas práticas de desenvolvimento Front-end asssegurando a organização,funciona-Lidade e visuabilidade das interfaces na experiência do utilizador.',
     ],
   },
   {
-    company: 'SEASIDE ANGOLA',
-    role: 'Analista de Negócios em TI',
-    period: 'Maio de 2025 – Outubro de 2025',
-    type: 'Análise de negócios e tecnologia',
+    company: 'CFP Mundo da Tecnologia',
+    role: 'Programador Web ',
+    period: 'Fevereiro 2023 –Abril 2023 ',
+    type: 'Formação profissional e soluções tecnológicas',
     description:
       'Análise de processos e necessidades empresariais, com foco na identificação de oportunidades de melhoria através da tecnologia.',
     responsibilities: [
@@ -70,9 +70,9 @@ const experiences: Experience[] = [
     description:
       'Durante o estágio, tive contacto com práticas de análise de negócios, procurando compreender necessidades organizacionais e identificar oportunidades de melhoria. A experiência permitiu desenvolver uma visão inicial sobre a relação entre processos, requisitos e soluções de negócio.',
     responsibilities: [
-      'Contacto com conceitos e práticas de análise de negócios.',
-      'Observação e compreensão de processos organizacionais.',
-      'Desenvolvimento de uma perspectiva inicial sobre a identificação de necessidades e oportunidades de melhoria.',
+      'Participei no desenvolvimento e manutenção de sites,colaborando na implementação de soluções Digitais e na estruturação de interfaces.',
+      'Desenvolvi competências técnicas e compreensão das diferentes etapas do ciclo de desenvolvimento de software.',
+      'Desenvolvi uma perspectiva inicial sobre a identificação de necessidades e oportunidades de melhoria.',
     ],
   },
 ]

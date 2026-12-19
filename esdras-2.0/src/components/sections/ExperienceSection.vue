@@ -30,6 +30,7 @@ const experiences: Experience[] = [
       'Configurei e mantive servidores Linux, incluindo a gestão de certificados e serviços de infraestrutura.',
       'Elaborei e executei testes de integração e validação, assegurando a fiabilidade e estabilidade das aplicações.',
       'Desenvolvi websites, portais, plataformas e aplicações web, desde a concepção até à implementação.',
+      
       'Projectos em Destaque:',
       'Huawei Lead25 — Portal oficial de candidatura aos cursos da Huawei, em parceria com o MINTTICs.',
       'PEIEN — Plataforma Nacional de Inscrição para os Exames Nacionais.',

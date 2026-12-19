@@ -31,17 +31,17 @@ import ParticleBackground from '../ui/ParticleBackground.vue'
       <p
         class="hero-enter hero-delay-2 mt-7 text-sm font-semibold tracking-wide text-muted sm:text-base"
       >
-        Desenvolvedor de Negócios
+        Desenvolvedor de Software
         <span class="mx-2 text-accent">|</span>
-        Analista de Inovação
+        Analista de Sistemas
       </p>
 
       <!-- Description -->
       <p
         class="hero-enter hero-delay-3 mx-auto mt-6 max-w-2xl text-sm leading-8 text-muted sm:text-base"
       >
-        Conecto análise de negócios, desenvolvimento estratégico e análise
-        de projectos para identificar oportunidades e impulsionar soluções
+        Conecto análise de sistemas, desenvolvimento de software e análise
+        de negócios para identificar oportunidades e impulsionar soluções
         inovadoras.
       </p>
 

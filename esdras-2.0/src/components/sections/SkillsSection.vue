@@ -15,7 +15,7 @@ const categories: SkillCategory[] = [
     description: 'Tecnologias e softwares utilizados em produtividade, gestão, análise e desenvolvimento.',
     skills: [
       'Microsoft 365',
-      'Microsoft Project',
+      'Figma',
       'Power BI',
       'SQL',
       'Python',

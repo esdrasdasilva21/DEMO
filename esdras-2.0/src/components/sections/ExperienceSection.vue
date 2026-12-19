@@ -19,25 +19,28 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
-    company: 'INFOSI',
-    role: 'Estagiário de Análise de Projectos',
-    period: 'Abril de 2026 – Actual',
-    type: 'Sociedade da Informação e gestão de projectos',
+    company: 'Instituto de Telecomunicações (ITEL)',
+    role: 'Desenvolvedor de Software',
+    period: 'Abril 2024 – Fevereiro 2026 ',
+    type: 'Centro de Desenvolvimento de Competências',
     description:
       'Apoio ao acompanhamento e análise de projectos relacionados com o desenvolvimento da Sociedade da Informação, contribuindo para a organização de actividades, monitorização de resultados e acompanhamento dos objectivos estabelecidos.',
     responsibilities: [
-      'Apoio ao planeamento e acompanhamento de projectos.',
-      'Organização, análise e sistematização de informações.',
-      'Monitorização do progresso das actividades e dos resultados.',
-      'Apoio na elaboração de relatórios e documentação de projectos.',
-      'Identificação de oportunidades de melhoria nos processos de gestão.',
+      'Desenvolvi APIs REST e aplicações web de âmbito nacional para o sector público da educação e das telecomunicações; configurei e mantive servidores Linux, incluindo gestão de certificados.',
+      '• Elaborei testes de integração e validação garantindo a fiabilidade e estabilidade das aplicações.',
+      'Desenvolvi sites,portais,plataformas e aplicações web,desde a conceção à implementação.',
+      'Projectos em Destaque:',
+      'Huawei Lead25 - Portal oficial de candidatura aos cursos da Huawei em parceria com o MINTTICs.',
+      'PEIEN - Plataforma Nacional de Inscrição para os exames nacionais.',
+     ' Cfitel.ao - Site oficial do Centro de Formação do ITEL.',
+     ' Itel vagas - Plataforma de oferta de vagas de estágio do ITEL.'
     ],
   },
   {
-    company: 'Do Lado B',
-    role: 'Analista de Projectos',
-    period: 'Outubro de 2025 – Março de 2026',
-    type: 'Arquitectura, urbanismo e gestão de projectos',
+    company: 'OstraHub.Lda',
+    role: 'Programador Web',
+    period: 'Agosto 2023 – Janeiro 2024',
+    type: 'Redes, e soluções tecnológicasl',
     description:
       'Acompanhamento e análise de actividades relacionadas com projectos, considerando os seus objectivos, processos e necessidades de gestão.',
     responsibilities: [

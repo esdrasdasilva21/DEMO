@@ -1,9 +1,10 @@
 
 import { Router } from 'express'
+import type { Router as ExpressRouter } from 'express'
 
 import { handleContact } from '../controllers/contact.controller.js'
 
-const router = Router()
+const router: ExpressRouter = Router()
 
 router.post('/', handleContact)
 

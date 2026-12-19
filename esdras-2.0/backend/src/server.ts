@@ -4,6 +4,7 @@ import cors from 'cors'
 import helmet from 'helmet'
 import hpp from 'hpp'
 import { rateLimit } from 'express-rate-limit'
+import contactRoutes from './routes/contact.routes.js'
 
 import { env } from './config/env.js'
 
@@ -37,7 +38,7 @@ const apiLimiter = rateLimit({
 })
 
 app.use('/api', apiLimiter)
-
+app.use('/api/contact', contactRoutes)
 app.get('/api/health', (_req, res) => {
   res.status(200).json({
     success: true,

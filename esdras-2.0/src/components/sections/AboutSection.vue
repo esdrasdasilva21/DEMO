@@ -4,9 +4,9 @@ import { useReveal } from '../../../../portfolio-demo/src/composables/useReveal'
 
 const interests = [
   'Tecnologia',
-  'Gestão de negócios',
-  'Análise de dados',
-  'Marketing',
+  'Desenvolvimento de Software',
+  'Análise de Requisitos',
+  'Gestão de Informação',
   'Consultoria',
   'Inovação',
 ]

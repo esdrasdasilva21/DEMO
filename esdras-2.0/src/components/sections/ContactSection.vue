@@ -62,7 +62,7 @@ const socialLinks = [
   },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/',
+    href: 'https://ao.linkedin.com/in/joshua-da-silva-94bb62450',
   },
 ]
 </script>

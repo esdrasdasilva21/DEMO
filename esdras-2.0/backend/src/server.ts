@@ -5,7 +5,7 @@ import express from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
 import hpp from 'hpp'
-import rateLimit from 'express-rate-limit'
+import { rateLimit } from 'express-rate-limit'
 
 const app = express()
 

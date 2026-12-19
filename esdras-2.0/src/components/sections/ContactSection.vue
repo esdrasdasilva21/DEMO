@@ -8,6 +8,11 @@ interface ContactForm {
   message: string
 }
 
+interface ApiResponse {
+  success: boolean
+  message: string
+}
+
 const form = ref<ContactForm>({
   name: '',
   email: '',
@@ -17,26 +22,35 @@ const form = ref<ContactForm>({
 const errors = ref<Partial<ContactForm>>({})
 const statusMessage = ref('')
 const isSubmitting = ref(false)
+const isSuccess = ref(false)
 
 function validateForm(): boolean {
   const newErrors: Partial<ContactForm> = {}
 
-  if (!form.value.name.trim()) {
+  const name = form.value.name.trim()
+  const email = form.value.email.trim()
+  const message = form.value.message.trim()
+
+  if (!name) {
     newErrors.name = 'Introduz o teu nome.'
+  } else if (name.length < 2 || name.length > 80) {
+    newErrors.name = 'O nome deve ter entre 2 e 80 caracteres.'
   }
 
-  if (!form.value.email.trim()) {
+  if (!email) {
     newErrors.email = 'Introduz o teu endereço de email.'
   } else if (
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.value.email)
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    email.length > 254
   ) {
     newErrors.email = 'Introduz um endereço de email válido.'
   }
 
-  if (!form.value.message.trim()) {
+  if (!message) {
     newErrors.message = 'Escreve uma mensagem.'
-  } else if (form.value.message.trim().length < 10) {
-    newErrors.message = 'A mensagem deve ter pelo menos 10 caracteres.'
+  } else if (message.length < 10 || message.length > 2000) {
+    newErrors.message =
+      'A mensagem deve ter entre 10 e 2000 caracteres.'
   }
 
   errors.value = newErrors
@@ -44,15 +58,62 @@ function validateForm(): boolean {
   return Object.keys(newErrors).length === 0
 }
 
-function handleSubmit() {
+async function handleSubmit(): Promise<void> {
   statusMessage.value = ''
+  isSuccess.value = false
 
   if (!validateForm()) return
 
-  statusMessage.value =
-    'O formulário está validado. O envio será disponibilizado após a integração do backend.'
+  isSubmitting.value = true
 
-  // Futuramente: enviar os dados para a API Node.js.
+  try {
+    const apiUrl = import.meta.env.VITE_API_URL
+
+    if (!apiUrl) {
+      throw new Error('A URL da API não está configurada.')
+    }
+
+    const response = await fetch(`${apiUrl}/api/contact`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name: form.value.name.trim(),
+        email: form.value.email.trim(),
+        message: form.value.message.trim(),
+      }),
+    })
+
+    const result = (await response.json()) as ApiResponse
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || 'Não foi possível enviar a mensagem.',
+      )
+    }
+
+    isSuccess.value = true
+    statusMessage.value =
+      'Mensagem enviada com sucesso! Obrigado pelo contacto.'
+
+    form.value = {
+      name: '',
+      email: '',
+      message: '',
+    }
+
+    errors.value = {}
+  } catch (error) {
+    isSuccess.value = false
+
+    statusMessage.value =
+      error instanceof Error
+        ? error.message
+        : 'Não foi possível enviar a mensagem. Tenta novamente.'
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 const socialLinks = [
@@ -207,20 +268,25 @@ const socialLinks = [
               :disabled="isSubmitting"
               class="group flex w-full items-center justify-center gap-3 rounded-xl bg-accent px-6 py-4 text-sm font-bold text-accent-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/20 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Enviar mensagem
+              {{ isSubmitting ? 'A enviar...' : 'Enviar mensagem' }}
 
               <span
+                v-if="!isSubmitting"
                 class="transition-transform duration-300 group-hover:translate-x-1"
               >
                 →
               </span>
             </button>
 
+            <!-- Status -->
             <p
               v-if="statusMessage"
               role="status"
               aria-live="polite"
-              class="text-center text-xs leading-6 text-muted"
+              :class="[
+                'text-center text-xs leading-6',
+                isSuccess ? 'text-green-600' : 'text-red-500',
+              ]"
             >
               {{ statusMessage }}
             </p>
@@ -253,12 +319,13 @@ const socialLinks = [
             {{ social.label }}
             <span aria-hidden="true">↗</span>
           </a>
-            <a
-        href="#home"
-        class="text-sm font-medium text-muted transition-colors hover:text-accent"
-      >
-        Voltar ao início ↑
-      </a>
+
+          <a
+            href="#home"
+            class="text-sm font-medium text-muted transition-colors hover:text-accent"
+          >
+            Voltar ao início ↑
+          </a>
         </div>
       </div>
     </div>

@@ -4,9 +4,9 @@ import cors from 'cors'
 import helmet from 'helmet'
 import hpp from 'hpp'
 import { rateLimit } from 'express-rate-limit'
-import contactRoutes from './routes/contact.routes.js'
 
 import { env } from './config/env.js'
+import contactRoutes from './routes/contact.routes.js'
 
 const app = express()
 
@@ -23,9 +23,9 @@ app.use(
 )
 
 app.use(hpp())
-
 app.use(express.json({ limit: '10kb' }))
 
+// Limite geral da API
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
@@ -37,8 +37,21 @@ const apiLimiter = rateLimit({
   },
 })
 
+// Limite específico do formulário de contacto
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Atingiste o limite de envios. Tenta novamente mais tarde.',
+  },
+})
+
 app.use('/api', apiLimiter)
-app.use('/api/contact', contactRoutes)
+app.use('/api/contact', contactLimiter, contactRoutes)
+
 app.get('/api/health', (_req, res) => {
   res.status(200).json({
     success: true,

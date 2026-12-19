@@ -19,62 +19,53 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
-    company: 'Instituto de Telecomunicações (ITEL)',
+   company: 'Instituto de Telecomunicações (ITEL)',
     role: 'Desenvolvedor de Software',
-    period: 'Abril 2024 – Fevereiro 2026 ',
+    period: 'Abril 2024 – Fevereiro 2026',
     type: 'Centro de Desenvolvimento de Competências',
     description:
-      'Apoio ao acompanhamento e análise de projectos relacionados com o desenvolvimento da Sociedade da Informação, contribuindo para a organização de actividades, monitorização de resultados e acompanhamento dos objectivos estabelecidos.',
+      'Desenvolvimento e implementação de soluções tecnológicas para o sector público, com foco na criação de aplicações web, plataformas digitais e APIs REST, participando nas diferentes etapas do ciclo de desenvolvimento de software, desde a concepção até à implementação e manutenção.',
     responsibilities: [
-      'Desenvolvi APIs REST e aplicações web de âmbito nacional para o sector público da educação e das telecomunicações; configurei e mantive servidores Linux, incluindo gestão de certificados.',
-      '• Elaborei testes de integração e validação garantindo a fiabilidade e estabilidade das aplicações.',
-      'Desenvolvi sites,portais,plataformas e aplicações web,desde a conceção à implementação.',
+      'Desenvolvi APIs REST e aplicações web de âmbito nacional para os sectores da educação e das telecomunicações.',
+      'Configurei e mantive servidores Linux, incluindo a gestão de certificados e serviços de infraestrutura.',
+      'Elaborei e executei testes de integração e validação, assegurando a fiabilidade e estabilidade das aplicações.',
+      'Desenvolvi websites, portais, plataformas e aplicações web, desde a concepção até à implementação.',
       'Projectos em Destaque:',
-      'Huawei Lead25 - Portal oficial de candidatura aos cursos da Huawei em parceria com o MINTTICs.',
-      'PEIEN - Plataforma Nacional de Inscrição para os exames nacionais.',
-     ' Cfitel.ao - Site oficial do Centro de Formação do ITEL.',
-     ' Itel vagas - Plataforma de oferta de vagas de estágio do ITEL.'
+      'Huawei Lead25 — Portal oficial de candidatura aos cursos da Huawei, em parceria com o MINTTICs.',
+      'PEIEN — Plataforma Nacional de Inscrição para os Exames Nacionais.',
+      'Cfitel.ao — Website oficial do Centro de Formação do ITEL.',
+      'ITEL Vagas — Plataforma de divulgação de oportunidades de estágio do ITEL.'
     ],
   },
   {
-    company: 'OstraHub.Lda',
-    role: 'Programador Web',
-    period: 'Agosto 2023 – Janeiro 2024',
-    type: 'Redes, e soluções tecnológicas',
-    description:
-      'Acompanhamento e análise de actividades relacionadas com projectos, considerando os seus objectivos, processos e necessidades de gestão.',
-    responsibilities: [
-      'Participei no desenvolvimento de soluções web,com foco na criação e estruturação de interfaces digitais.',
-      '• Desenvolvi páginas web interativas e responsivas,utilizando React,Tailwind Css e Javascript(Node js).',
-      'Apliquei boas práticas de desenvolvimento Front-end asssegurando a organização,funciona-Lidade e visuabilidade das interfaces na experiência do utilizador.',
-    ],
+    company: 'OstraHub, Lda.',
+  role: 'Programador Web',
+  period: 'Agosto 2023 – Janeiro 2024',
+  type: 'Redes e Soluções Tecnológicas',
+  description:
+    'Desenvolvimento de aplicações e interfaces web, com foco na criação de experiências digitais responsivas e funcionais, utilizando tecnologias modernas de desenvolvimento Front-end e ferramentas do ecossistema JavaScript.',
+  responsibilities: [
+    'Participei no desenvolvimento de soluções web, contribuindo para a concepção e estruturação de interfaces digitais.',
+    'Desenvolvi páginas web interactivas e responsivas, utilizando React, Tailwind CSS e JavaScript.',
+    'Apliquei boas práticas de desenvolvimento Front-end, assegurando a organização do código, funcionalidade e consistência visual das interfaces.',
+    'Trabalhei na optimização da experiência do utilizador, garantindo interfaces intuitivas e adaptáveis a diferentes dispositivos.'
+  ],
   },
   {
-    company: 'CFP Mundo da Tecnologia',
-    role: 'Programador Web ',
-    period: 'Fevereiro 2023 –Abril 2023 ',
-    type: 'Formação profissional e soluções tecnológicas',
-    description:
-      'Análise de processos e necessidades empresariais, com foco na identificação de oportunidades de melhoria através da tecnologia.',
-    responsibilities: [
-      'Análise de requisitos e processos de negócio.',
-      'Identificação de oportunidades de optimização.',
-      'Articulação entre necessidades empresariais e soluções tecnológicas.',
-    ],
+     company: 'CFP Mundo da Tecnologia',
+  role: 'Programador Web',
+  period: 'Fevereiro 2023 – Abril 2023',
+  type: 'Formação Profissional e Soluções Tecnológicas',
+  description:
+    'Desenvolvimento de soluções web no contexto de formação profissional, com foco na construção de interfaces digitais, aplicação de fundamentos de programação e implementação de funcionalidades orientadas às necessidades dos utilizadores.',
+  responsibilities: [
+    'Desenvolvi páginas e interfaces web, aplicando fundamentos de HTML, CSS e JavaScript.',
+    'Implementei funcionalidades de interactividade e organização de conteúdos em páginas web.',
+    'Apliquei princípios de estruturação, organização e manutenção de código.',
+    'Colaborei na identificação de requisitos e na implementação de soluções digitais.'
+  ],
   },
-  {
-    company: 'CFP Mundo da Tecnologia',
-    role: 'Estagiário de Análise de Negócios',
-    period: 'Junho de 2023 – Agosto de 2023',
-    type: 'Análise de negócios',
-    description:
-      'Durante o estágio, tive contacto com práticas de análise de negócios, procurando compreender necessidades organizacionais e identificar oportunidades de melhoria. A experiência permitiu desenvolver uma visão inicial sobre a relação entre processos, requisitos e soluções de negócio.',
-    responsibilities: [
-      'Participei no desenvolvimento e manutenção de sites,colaborando na implementação de soluções Digitais e na estruturação de interfaces.',
-      'Desenvolvi competências técnicas e compreensão das diferentes etapas do ciclo de desenvolvimento de software.',
-      'Desenvolvi uma perspectiva inicial sobre a identificação de necessidades e oportunidades de melhoria.',
-    ],
-  },
+ 
 ]
 
 const { target, isVisible } = useReveal()

@@ -15,9 +15,9 @@ import ParticleBackground from '../ui/ParticleBackground.vue'
       <p
         class="hero-enter mb-8 text-xs font-bold uppercase tracking-[0.3em] text-accent sm:text-sm"
       >
-        Inovação <span class="mx-2 opacity-50">·</span>
+         Software <span class="mx-2 opacity-50">·</span>
         Negócios <span class="mx-2 opacity-50">·</span>
-        Software
+        Inovação
       </p>
 
       <!-- Name -->
@@ -64,7 +64,7 @@ import ParticleBackground from '../ui/ParticleBackground.vue'
         </a>
 
         <a
-          href="https://www.linkedin.com/"
+          href="https://ao.linkedin.com/in/joshua-da-silva-94bb62450"
           target="_blank"
           rel="noopener noreferrer"
           class="group inline-flex items-center gap-3 rounded-full border border-border px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:text-accent"

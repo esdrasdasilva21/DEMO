@@ -1,6 +1,6 @@
 
 <script setup lang="ts">
-import { useReveal } from '../../composables/useReveal'
+import { useReveal } from '../../../../portfolio-demo/src/composables/useReveal'
 
 const interests = [
   'Tecnologia',
